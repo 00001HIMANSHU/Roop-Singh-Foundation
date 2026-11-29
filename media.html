@@ -1,0 +1,682 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Media & Achievements | ROOP SINGH FOUNDATION</title>
+  <meta name="description" content="Explore the media coverage, achievements, educational initiatives and social impact of ROOP SINGH FOUNDATION.">
+  <meta name="theme-color" content="#071b35">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #071b35;
+      --blue: #123e70;
+      --gold: #d5a84b;
+      --light: #f4f7fb;
+      --text: #26364a;
+      --muted: #718096;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+    .navbar {
+      background: var(--navy);
+      color: white;
+      padding: 18px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: white;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: #e0e8f3;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links .active { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, #214d79 0, transparent 35%),
+        linear-gradient(125deg, #071b35, #123e70);
+      padding: 105px 0 100px;
+      color: white;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: #d8e3f0;
+      font-size: 16px;
+    }
+
+    .hero-line {
+      width: 65px;
+      height: 3px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* SECTION */
+    section { padding: 85px 0; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading small {
+      color: #b48735;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 42px);
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    /* MEDIA */
+    .media-section { background: var(--light); }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .media-card {
+      background: white;
+      border: 1px solid #e5eaf1;
+      border-radius: 15px;
+      padding: 27px;
+      transition: .3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .media-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px #0b274714;
+      border-color: #d5a84b;
+    }
+
+    .media-tag {
+      background: #f8f0df;
+      color: #98702a;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .media-card h3 {
+      font-size: 19px;
+      color: var(--navy);
+      margin: 17px 0 10px;
+    }
+
+    .media-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .read-link {
+      margin-top: auto;
+      color: #174e86;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .read-link:hover { color: #b48735; }
+
+    /* EVENT */
+    .event-box {
+      background: var(--navy);
+      color: white;
+      border-radius: 20px;
+      padding: 45px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .event-info .eyebrow { color: var(--gold); }
+
+    .event-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      margin: 15px 0;
+    }
+
+    .event-info p {
+      color: #d1ddec;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .event-date {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .event-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .event-images img {
+      width: 100%;
+      height: 255px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #203a57;
+    }
+
+    /* ACHIEVEMENTS */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .achievement {
+      padding: 30px 22px;
+      text-align: center;
+      border: 1px solid #e6ebf2;
+      border-radius: 15px;
+      background: white;
+    }
+
+    .achievement .symbol {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .achievement h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .achievement p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* FOUNDER */
+    .founder-section { background: var(--light); }
+
+    .founder-box {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      background: white;
+      border-radius: 20px;
+      padding: 50px 35px;
+      border: 1px solid #e7ecf3;
+    }
+
+    .founder-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 35px;
+      color: var(--navy);
+      margin: 12px 0;
+    }
+
+    .founder-box h3 {
+      color: #b48735;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .founder-box p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .founder-link {
+      display: inline-block;
+      margin-top: 15px;
+      background: var(--navy);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .founder-link:hover { background: var(--blue); }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(120deg, #123e70, #071b35);
+      color: white;
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #d6e2ef;
+      margin-bottom: 25px;
+    }
+
+    .cta a {
+      display: inline-block;
+      background: var(--gold);
+      color: #10243d;
+      padding: 13px 28px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #041326;
+      color: #b9c8d9;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer strong { color: var(--gold); }
+
+    @media(max-width: 760px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links { gap: 13px; }
+
+      .hero { padding: 75px 0; }
+
+      section { padding: 65px 0; }
+
+      .media-grid,
+      .event-box { grid-template-columns: 1fr; }
+
+      .event-box { padding: 27px; }
+
+      .event-images img { height: 190px; }
+
+      .achievement-grid { grid-template-columns: 1fr; }
+
+      .founder-box { padding: 35px 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        ROOP SINGH <span>FOUNDATION</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#initiatives">Initiatives</a>
+        <a href="media.html" class="active">Media & Achievements</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Our Journey • Our Impact • Our Recognition</div>
+
+      <h1>Media Coverage &<br><span>Achievements</span></h1>
+
+      <p>
+        Every small step towards education creates a bigger hope.
+        Explore our initiatives, media recognition and journey
+        towards building a better future for children.
+      </p>
+
+      <div class="hero-line"></div>
+    </div>
+  </section>
+
+  <!-- MEDIA COVERAGE -->
+  <section class="media-section" id="media">
+    <div class="container">
+
+      <div class="section-heading">
+        <small>In the News</small>
+        <h2>Our Media Recognition</h2>
+        <p>
+          Our educational initiative received coverage from
+          four digital news platforms.
+        </p>
+      </div>
+
+      <div class="media-grid">
+
+        <article class="media-card">
+          <span class="media-tag">News Coverage 01</span>
+          <h3>Greno News</h3>
+          <p>
+            Coverage of ROOP SINGH FOUNDATION's educational
+            initiative and student recognition programme.
+          </p>
+          <a class="read-link"
+             href="https://www.grenonews.com/?p=121407"
+             target="_blank" rel="noopener">
+            Read Full Article →
+          </a>
+        </article>
+
+        <article class="media-card">
+          <span class="media-tag">News Coverage 02</span>
+          <h3>Sanchar Now</h3>
+          <p>
+            Growing enthusiasm for education among children:
+            students from three schools honoured.
+          </p>
+          <a class="read-link"
+             href="https://sancharnow.com/growing-enthusiasm-for-education-among-children-roop-singh-foundation-honors-students-from-three-schools/"
+             target="_blank" rel="noopener">
+            Read Full Article →
+          </a>
+        </article>
+
+        <article class="media-card">
+          <span class="media-tag">News Coverage 03</span>
+          <h3>The News Gali</h3>
+          <p>
+            Students honoured under the
+            "A Pen in Every Hand" campaign.
+          </p>
+          <a class="read-link"
+             href="https://thenewsgali.com/roop-singh-foundation-honors-school-students-event-organized-under-the-a-pen-in-every-hand-campaign/"
+             target="_blank" rel="noopener">
+            Read Full Article →
+          </a>
+        </article>
+
+        <article class="media-card">
+          <span class="media-tag">News Coverage 04</span>
+          <h3>Vision Live News</h3>
+          <p>
+            News coverage highlighting the Foundation's
+            educational and student-focused work.
+          </p>
+          <a class="read-link"
+             href="https://www.visionlivenews.com/2026/11/blog-post_672.html"
+             target="_blank" rel="noopener">
+            Read Full Article →
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT HIGHLIGHTS -->
+  <section id="highlights">
+    <div class="container">
+
+      <div class="event-box">
+
+        <div class="event-info">
+          <div class="eyebrow">Mission Shiksha • Phase 01</div>
+
+          <h2>A Pen in Every Hand</h2>
+
+          <div class="event-date">
+            28 November 2026
+          </div>
+
+          <p>
+            ROOP SINGH FOUNDATION organised an educational
+            initiative across three government schools to
+            recognise students and encourage their enthusiasm
+            towards education.
+          </p>
+
+          <p>
+            Through notebook distribution and student
+            recognition, the initiative aimed to support
+            learning and inspire children to pursue education.
+          </p>
+
+          <p>
+            Every notebook represents an opportunity to learn,
+            dream and move forward.
+          </p>
+        </div>
+
+        <div class="event-images">
+
+          <!-- IMAGE 1: Upload in assets folder -->
+          <img
+            src="assets/mission-shiksha-event-1.jpg"
+            alt="Students participating in Mission Shiksha"
+            loading="lazy">
+
+          <!-- IMAGE 2: Upload in assets folder -->
+          <img
+            src="assets/mission-shiksha-event-2.jpg"
+            alt="ROOP SINGH FOUNDATION school event"
+            loading="lazy">
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="media-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <small>Our Milestones</small>
+        <h2>Achievements & Impact</h2>
+        <p>
+          Our commitment to education is reflected
+          in meaningful actions and community participation.
+        </p>
+      </div>
+
+      <div class="achievement-grid">
+
+        <div class="achievement">
+          <div class="symbol">📚</div>
+          <h3>Mission Shiksha</h3>
+          <p>
+            An initiative dedicated to encouraging
+            education and supporting schoolchildren.
+          </p>
+        </div>
+
+        <div class="achievement">
+          <div class="symbol">🏫</div>
+          <h3>Three Government Schools</h3>
+          <p>
+            Educational programme conducted
+            across three government schools.
+          </p>
+        </div>
+
+        <div class="achievement">
+          <div class="symbol">📰</div>
+          <h3>Four Media Platforms</h3>
+          <p>
+            Our initiative featured on four
+            digital news platforms.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="founder-section" id="founder">
+    <div class="container">
+
+      <div class="founder-box">
+        <div class="eyebrow">The Person Behind The Vision</div>
+
+        <h2>Himanshu Tonger</h2>
+
+        <h3>Founder – ROOP SINGH FOUNDATION</h3>
+
+        <p>
+          Driven by the belief that education can transform
+          lives, Himanshu Tonger established ROOP SINGH
+          FOUNDATION with a vision to contribute towards
+          education, social support and community development.
+        </p>
+
+        <p>
+          Through initiatives such as Mission Shiksha,
+          the Foundation aims to encourage learning,
+          recognise young students and create opportunities
+          for children who need support.
+        </p>
+
+        <p>
+          The journey is guided by a simple belief:
+          meaningful change begins with small actions
+          and a commitment to serve society.
+        </p>
+
+        <a class="founder-link"
+           href="https://www.linkedin.com/in/himanshu-tonger-963310222/"
+           target="_blank" rel="noopener">
+          Connect with Founder →
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>Be a Part of the Change</h2>
+
+      <p>
+        Together, we can create more opportunities
+        for children through education and support.
+      </p>
+
+      <a href="index.html#contact">
+        Connect With Us →
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 <strong>ROOP SINGH FOUNDATION</strong>.
+        All Rights Reserved.
+      </p>
+      <p>शिक्षा • सेवा • संस्कार — एक विरासत, अनेक उम्मीदें।</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+```
